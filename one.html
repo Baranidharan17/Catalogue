@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+        *{
+            margin: 0px;
+            padding: 0px;
+        }
+        .main{
+            background-color: red;
+        }
+        .main h1{
+            text-align: center;
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            padding: 30px;
+            color: rgba(255, 221, 27, 0.896);
+        }
+        .main li{
+            margin-left: 1300px;
+            display: inline;
+
+        }
+         .footer{
+            background-color: red;
+            color: (255, 221, 27, 0.896);
+            text-align: center;
+            font-size: large;
+            margin-top: 150px;
+         }
+         .card{
+            background-color: red;
+            
+            border-radius: 10px;
+           
+            width: 350px;
+            height: 300px;
+            transition: transform 0.2 ease;
+            margin: 10px;
+            margin-top: 100px;
+            font-style: oblique;
+            font-weight: bolder;
+            font-size: 1.5rem;
+            margin-left: 50px;
+         }
+         #cardcontainer{
+            display: flex;
+            flex-wrap:wrap;
+            justify-content: center;
+         }
+         img{
+            width: 100%;
+            height: 200px;
+            border-radius: 5px;
+         }
+         p{
+            text-align: center;
+            font-size: medium;
+         }
+         .button{
+            display: flex;
+            margin-left: 1400px;
+            gap: 5px;
+         }
+       
+      
+         
+</style>
+    <div class="main">
+    <div class="header">
+        <h1>Swiggy</h1>
+    </div>
+    <div class="button">
+    <button class="loginbutton">Log in</button>
+    <button class="signinbutton">Sign in</button>
+    </div>
+      </div>
+    <div id="cardcontainer"></div>
+    <footer class="footer">
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente eaque in exercitationem? Explicabo blanditiis temporibus maiores excepturi maxime, exercitationem doloremque assumenda facere ex deserunt consequuntur beatae eaque, voluptates obcaecati eos.</p>
+
+    </footer>
+   
+    <script>
+        function apicall(){
+            fetch('https://dummyjson.com/recipes')
+            .then(res=> res.json())
+            .then(json=>{
+                if(json){
+                    var cardContainer=document.getElementById('cardcontainer');
+                    cardContainer.innerHTML=generatecard(json);
+                }
+            })
+        }
+        function generatecard(data){
+            console.log("data",data)
+            var card = ''
+            data.recipes.forEach(item=> {
+                card+=`<div class=card><img src=${item.image} alt=${item.food}>
+                    <p>${item.name}</p>
+                        
+                        <p>prepare time:${item.prepTimeMinutes}</p>
+                        <p>cooktimeminutes:${item.cookTimeMinutes}</p>
+                        </div>`
+            });
+            return card;
+        }
+        apicall();
+    </script>
+    
+    
+</body>
+</html>
